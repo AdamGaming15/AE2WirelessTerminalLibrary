@@ -1,6 +1,5 @@
 package de.mari_023.ae2wtlib;
 
-import de.mari_023.ae2wtlib.hotkeys.OpenCurrentTerminalHotkeyAction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -20,6 +19,7 @@ import de.mari_023.ae2wtlib.api.registration.AddTerminalEvent;
 import de.mari_023.ae2wtlib.api.registration.UpgradeHelper;
 import de.mari_023.ae2wtlib.api.registration.WTDefinition;
 import de.mari_023.ae2wtlib.hotkeys.MagnetHotkeyAction;
+import de.mari_023.ae2wtlib.hotkeys.OpenCurrentTerminalHotkeyAction;
 import de.mari_023.ae2wtlib.hotkeys.RestockHotkeyAction;
 import de.mari_023.ae2wtlib.hotkeys.StowHotkeyAction;
 import de.mari_023.ae2wtlib.wat.WATMenu;
@@ -37,25 +37,31 @@ import de.mari_023.ae2wtlib.wut.recipe.Upgrade;
 import de.mari_023.ae2wtlib.wut.recipe.UpgradeSerializer;
 
 public class AE2wtlib {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, AE2wtlibAPI.MOD_NAME);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister
+            .create(NeoForgeRegistries.ATTACHMENT_TYPES, AE2wtlibAPI.MOD_NAME);
 
     public static void onAe2Initialized() {
         AddTerminalEvent.register((event -> {
-            event.builder("crafting", WCTMenuHost::new, WCTMenu.TYPE, AE2wtlibItems.WIRELESS_CRAFTING_TERMINAL, Icon.CRAFTING)
-                 .hotkeyName(HotkeyAction.WIRELESS_TERMINAL)
-                 .addTerminal();
-            event.builder("pattern_encoding", WETMenuHost::new, WETMenu.TYPE, AE2wtlibItems.PATTERN_ENCODING_TERMINAL, Icon.PATTERN_ENCODING)
-                 .addTerminal();
-            event.builder("pattern_access", WATMenuHost::new, WATMenu.TYPE, AE2wtlibItems.PATTERN_ACCESS_TERMINAL, Icon.PATTERN_ACCESS)
-                 .addTerminal();
+            event.builder("crafting", WCTMenuHost::new, WCTMenu.TYPE, AE2wtlibItems.WIRELESS_CRAFTING_TERMINAL,
+                    Icon.CRAFTING)
+                    .hotkeyName(HotkeyAction.WIRELESS_TERMINAL)
+                    .addTerminal();
+            event.builder("pattern_encoding", WETMenuHost::new, WETMenu.TYPE, AE2wtlibItems.PATTERN_ENCODING_TERMINAL,
+                    Icon.PATTERN_ENCODING)
+                    .addTerminal();
+            event.builder("pattern_access", WATMenuHost::new, WATMenu.TYPE, AE2wtlibItems.PATTERN_ACCESS_TERMINAL,
+                    Icon.PATTERN_ACCESS)
+                    .addTerminal();
         }));
 
         UpgradeHelper.addUpgradeToAllTerminals(AE2wtlibItems.QUANTUM_BRIDGE_CARD, 1);
         Upgrades.add(AE2wtlibItems.MAGNET_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 1);
         Upgrades.add(AE2wtlibItems.MAGNET_CARD, AE2wtlibItems.UNIVERSAL_TERMINAL, 1);
 
-        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, AE2wtlibAPI.id(UpgradeSerializer.NAME), Upgrade.serializer);
-        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, AE2wtlibAPI.id(CombineSerializer.NAME), Combine.serializer);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, AE2wtlibAPI.id(UpgradeSerializer.NAME),
+                Upgrade.serializer);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, AE2wtlibAPI.id(CombineSerializer.NAME),
+                Combine.serializer);
 
         HotkeyActions.register(new RestockHotkeyAction(), "ae2wtlib_restock");
         HotkeyActions.register(new MagnetHotkeyAction(), "ae2wtlib_magnet");
@@ -64,7 +70,8 @@ public class AE2wtlib {
     }
 
     static void addToCreativeTab() {
-        if (AE2wtlibCreativeTab.registrationHappened()) return;
+        if (AE2wtlibCreativeTab.registrationHappened())
+            return;
         for (var t : WTDefinition.wirelessTerminals())
             AE2wtlibCreativeTab.addTerminal(t.item());
         AE2wtlibCreativeTab.addUniversalTerminal(AE2wtlibItems.UNIVERSAL_TERMINAL);
@@ -82,8 +89,10 @@ public class AE2wtlib {
 
     public static void registerScreens(RegisterMenuScreensEvent event) {
         InitScreens.register(event, WCTMenu.TYPE, WCTScreen::new, "/screens/wtlib/wireless_crafting_terminal.json");
-        InitScreens.register(event, WETMenu.TYPE, WETScreen::new, "/screens/wtlib/wireless_pattern_encoding_terminal.json");
-        InitScreens.register(event, WATMenu.TYPE, WATScreen::new, "/screens/wtlib/wireless_pattern_access_terminal.json");
+        InitScreens.register(event, WETMenu.TYPE, WETScreen::new,
+                "/screens/wtlib/wireless_pattern_encoding_terminal.json");
+        InitScreens.register(event, WATMenu.TYPE, WATScreen::new,
+                "/screens/wtlib/wireless_pattern_access_terminal.json");
         InitScreens.register(event, MagnetMenu.TYPE, MagnetScreen::new, "/screens/wtlib/magnet.json");
         InitScreens.register(event, TrashMenu.TYPE, TrashScreen::new, "/screens/wtlib/trash.json");
     }
